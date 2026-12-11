@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { STORY_SECTIONS } from "@/lib/constants";
+import { assetPath } from "@/lib/site";
 
 export function StorySection() {
   return (
@@ -15,7 +16,7 @@ export function StorySection() {
             {section.title === "Bilimle Buluşan Lezzet: Kriyojenik Dokunuş" && (
               <div className="mt-6 mb-8 flex justify-center">
                 <Image
-                  src="/images/inv-tec.png"
+                  src={assetPath("/images/inv-tec.png")}
                   alt="Kriyojenik teknoloji"
                   width={560}
                   height={320}
@@ -27,7 +28,7 @@ export function StorySection() {
             {section.title === "Global Miras, Yerel Heyecan" && (
               <div className="mt-6 mb-8 flex justify-center">
                 <Image
-                  src="/images/mmworld-1024x586.png"
+                  src={assetPath("/images/mmworld-1024x586.png")}
                   alt="Dünya çapında minimelts"
                   width={560}
                   height={320}
