@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, SOCIAL, SITE_NAME } from "@/lib/constants";
+import { assetPath } from "@/lib/site";
 
 const SocialLink = ({ url, label, icon }: { url: string; label: string; icon: React.ReactNode }) => (
   <a href={url} className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1" aria-label={label}>
@@ -20,7 +21,7 @@ export function Navbar() {
       <div className="flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2">
           <img
-            src="/images/logo.png"
+            src={assetPath("/images/logo.png")}
             alt={SITE_NAME}
             className="h-10 w-auto drop-shadow-lg"
           />

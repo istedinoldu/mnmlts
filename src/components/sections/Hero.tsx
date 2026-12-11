@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { assetPath } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -43,7 +44,7 @@ export function Hero() {
           <div className="lg:w-3/5 relative animate-fade-in-right">
             <div className="relative rounded-[4rem] overflow-hidden shadow-2xl border-4 border-white/20 h-[465px]">
               <video
-                src="/videos/hero-bg.webm"
+                src={assetPath("/videos/hero-bg.webm")}
                 className="w-full h-full object-cover block"
                 autoPlay
                 muted
