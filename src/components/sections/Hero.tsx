@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { imagePath } from "@/lib/basePath";
 
 export function Hero() {
   return (
@@ -43,7 +44,7 @@ export function Hero() {
             <div className="relative rounded-[4rem] overflow-hidden shadow-2xl border-4 border-white/20 h-[465px]">
               <video
                 src="./videos/hero-bg.webm"
-                poster="./images/hero-poster.jpg"
+                poster={imagePath("/images/hero-poster.jpg")}
                 className="w-full h-full object-cover block"
                 autoPlay
                 muted

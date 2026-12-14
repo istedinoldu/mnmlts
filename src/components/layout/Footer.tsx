@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { CONTACT, SOCIAL, NAV_LINKS } from "@/lib/constants";
+import { imagePath } from "@/lib/basePath";
 
 const SocialLink = ({ url, label, icon }: { url: string; label: string; icon: React.ReactNode }) => (
   <a href={url} className="w-10 h-10 rounded-xl bg-brand-melts-800/60 flex items-center justify-center text-brand-melts-300 hover:text-white hover:bg-gradient-secondary transition-all" aria-label={label}>
@@ -20,7 +21,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           <div className="lg:col-span-1">
             <Image
-              src="/images/logo.png"
+              src={imagePath("/images/logo.png")}
               alt={CONTACT.company}
               width={120}
               height={40}

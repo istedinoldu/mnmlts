@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { BAYILIK_CONTENT } from "@/lib/constants";
+import { imagePath } from "@/lib/basePath";
 
 export function BayilikSection() {
   return (
     <section className="min-h-dvh section-padding relative overflow-hidden overflow-x-safe">
       <Image
-        src="/images/mmworld-1024x586.png"
+        src={imagePath("/images/mmworld-1024x586.png")}
         alt="Dünya çapında minimelts"
         fill
         className="absolute inset-0 w-full h-full object-cover opacity-50"

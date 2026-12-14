@@ -8,6 +8,7 @@ import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { CONTACT } from "@/lib/constants";
+import { imagePath } from "@/lib/basePath";
 
 const contactSchema = z.object({
   name: z.string().min(2, "İsim en az 2 karakter olmalı"),
@@ -101,7 +102,7 @@ export function ContactForm() {
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-border/50">
           <div className="mb-6 text-center">
             <Image
-              src="/images/logo.png"
+              src={imagePath("/images/logo.png")}
               alt="minimelts logo"
               width={120}
               height={40}

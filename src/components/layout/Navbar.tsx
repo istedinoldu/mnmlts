@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, SOCIAL, SITE_NAME } from "@/lib/constants";
 import { SkipLink } from "@/components/ui/SkipLink";
+import { imagePath } from "@/lib/basePath";
 
 const SocialLink = ({ url, label, icon }: { url: string; label: string; icon: React.ReactNode }) => (
   <a
@@ -33,7 +34,7 @@ export function Navbar() {
         <div className="flex items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2" aria-label={`${SITE_NAME} ana sayfaya dön`}>
             <Image
-              src="/images/logo.png"
+              src={imagePath("/images/logo.png")}
               alt={SITE_NAME}
               width={120}
               height={40}
