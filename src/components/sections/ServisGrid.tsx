@@ -19,8 +19,8 @@ export function ServisGrid() {
   };
 
   return (
-    <section className="py-24 px-6 bg-gradient-primary">
-      <div className="max-w-7xl mx-auto">
+    <section className="min-h-dvh section-padding bg-gradient-primary overflow-x-safe">
+      <div className="section-container">
         <div className="text-center mb-16 text-white">
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
             Sunum Şekilleri

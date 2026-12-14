@@ -5,8 +5,8 @@ import { STORY_SECTIONS } from "@/lib/constants";
 
 export function StorySection() {
   return (
-    <section className="py-16 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section className="min-h-dvh section-padding overflow-x-safe">
+      <div className="section-container" style={{ maxWidth: "56rem" }}>
         {STORY_SECTIONS.map((section, idx) => (
           <div key={section.title} className="mb-16 last:mb-0">
             <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6 border-l-4 border-gradient-primary pl-4">
@@ -15,7 +15,7 @@ export function StorySection() {
             {section.title === "Bilimle Buluşan Lezzet: Kriyojenik Dokunuş" && (
               <div className="mt-6 mb-8 flex justify-center">
                 <Image
-                  src="./images/inv-tec.png"
+                  src="/images/inv-tec.png"
                   alt="Kriyojenik teknoloji"
                   width={560}
                   height={320}
@@ -27,7 +27,7 @@ export function StorySection() {
             {section.title === "Global Miras, Yerel Heyecan" && (
               <div className="mt-6 mb-8 flex justify-center">
                 <Image
-                  src="./images/mmworld-1024x586.png"
+                  src="/images/mmworld-1024x586.png"
                   alt="Dünya çapında minimelts"
                   width={560}
                   height={320}

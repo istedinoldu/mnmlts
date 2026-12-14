@@ -36,14 +36,14 @@ export function TechSection() {
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      className="py-24 px-6 relative overflow-hidden bg-gradient-to-b from-white via-brand-melts-50 to-brand-melts-100"
+      className="min-h-dvh section-padding relative overflow-hidden overflow-x-safe bg-gradient-to-b from-white via-brand-melts-50 to-brand-melts-100"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] bg-brand-mini-200/40 rounded-full blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-5%] w-[700px] h-[700px] bg-brand-melts-200/30 rounded-full blur-[140px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto">
+      <div className="section-container">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}

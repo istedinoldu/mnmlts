@@ -1,24 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden bg-gradient-to-b from-brand-mini-600 via-brand-mini-700 to-brand-melts-700 text-white">
+    <section className="relative min-h-dvh flex flex-col overflow-hidden overflow-x-safe bg-gradient-hero text-white">
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-[-10%] left-[-5%] w-[600px] h-[600px] bg-brand-mini-400 blob-shape opacity-20 blur-[100px]" />
         <div className="absolute bottom-[-10%] right-[-5%] w-[700px] h-[700px] bg-brand-melts-500 blob-shape-2 opacity-20 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 w-full flex-1 flex flex-col px-6">
-        <div className="flex items-center justify-between py-6">
+      <div className="relative z-10 w-full flex-1 flex flex-col section-padding pt-[clamp(5rem,12vh,9rem)]">
+        <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-display text-2xl font-bold tracking-tighter italic text-gradient-primary">minimelts</span>
           </div>
         </div>
 
-        <div className="flex-1 flex flex-col lg:flex-row items-center justify-between gap-8 px-6 pb-8">
+        <div className="flex-1 flex flex-col lg:flex-row items-center justify-between gap-8 pb-8">
           <div className="lg:w-2/5 animate-fade-in-up">
             <span className="inline-block px-5 py-2 rounded-full bg-brand-mini-400/30 backdrop-blur text-brand-mini-200 text-xs font-black tracking-wider mb-6 border border-brand-mini-400/30">
               Yeni Nesil Ferahlık
@@ -44,11 +43,13 @@ export function Hero() {
             <div className="relative rounded-[4rem] overflow-hidden shadow-2xl border-4 border-white/20 h-[465px]">
               <video
                 src="./videos/hero-bg.webm"
+                poster="./images/hero-poster.jpg"
                 className="w-full h-full object-cover block"
                 autoPlay
                 muted
                 loop
                 playsInline
+                aria-label="minimelts dondurma tanıtım videosu"
               />
               <div className="absolute inset-x-1/2 bottom-6 -translate-x-1/2 flex flex-col items-center gap-1 px-5 py-4 rounded-[2rem] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-white/80 z-20">
                 <div className="flex items-center gap-1 text-[11px] font-black text-brand-mini-600 uppercase tracking-wider whitespace-nowrap leading-none">

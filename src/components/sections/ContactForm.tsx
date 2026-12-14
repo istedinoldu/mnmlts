@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -21,7 +22,7 @@ export function ContactForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
@@ -34,15 +35,15 @@ export function ContactForm() {
   };
 
   return (
-    <section className="py-24 px-6">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+    <section className="min-h-dvh section-padding overflow-x-safe">
+      <div className="section-container grid lg:grid-cols-2 gap-12">
         <div className="space-y-8">
           <div>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
               İletişime Geçin
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Mini Melts hakkında tüm sorularınız için bizimle iletişime geçebilirsiniz.
+              minimelts hakkında tüm sorularınız için bizimle iletişime geçebilirsiniz.
             </p>
           </div>
 
@@ -81,10 +82,33 @@ export function ContactForm() {
                 </div>
               </div>
             ))}
+            <div className="mt-8">
+              <h4 className="font-bold text-foreground mb-4">Konumumuz</h4>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3061.0312879074177!2d32.69097327621729!3d39.89593177152776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d345f2371a90cd%3A0x5376a7e789a16deb!2sAtlas%20Biyoteknoloji%20Lab%20Mlz.%20San.Tic.%20Ltd.%20%C5%9Eti.!5e0!3m2!1str!2str!4v1797235069485!5m2!1str!2str"
+                width="100%"
+                height="250"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                title="minimelts konum haritası"
+              />
+            </div>
           </div>
         </div>
 
         <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-border/50">
+          <div className="mb-6 text-center">
+            <Image
+              src="/images/logo.png"
+              alt="minimelts logo"
+              width={120}
+              height={40}
+              className="mx-auto"
+              priority
+            />
+          </div>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
@@ -136,7 +160,7 @@ export function ContactForm() {
                 {...register("message")}
                 placeholder="Mesajınızı buraya yazın..."
                 rows={5}
-                className="block w-full rounded-xl border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 error:border-destructive/50"
+                className="block w-full rounded-xl border border-input bg-background px-3 py-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 error:border-destructive/50"
               />
               {errors.message && (
                 <p className="text-sm text-destructive">{errors.message.message}</p>

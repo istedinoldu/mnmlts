@@ -68,8 +68,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="tr" className={`${baloo2.variable} ${nunito.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+    <html lang="tr" dir="ltr" className={`${baloo2.variable} ${nunito.variable} h-full antialiased`}>
+      <body className="min-h-dvh flex flex-col overflow-x-hidden">
         <JsonLd
           breadcrumbs={[{ name: "Anasayfa", url: "/" }]}
           pageType="HomePage"

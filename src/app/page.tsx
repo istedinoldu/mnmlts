@@ -7,13 +7,13 @@ import { ServisGrid } from "@/components/sections/ServisGrid";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-dvh bg-background text-foreground">
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <TechSection />
-        <FlavorGrid />
         <ServisGrid />
+        <FlavorGrid />
       </main>
       <Footer />
     </div>

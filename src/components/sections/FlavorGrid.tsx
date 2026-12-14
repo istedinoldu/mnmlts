@@ -1,51 +1,48 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { FLAVORS } from "@/lib/constants";
 
 export function FlavorGrid() {
   return (
-    <section className="py-24 px-6 bg-background/50">
-      <div className="max-w-7xl mx-auto">
+    <section className="min-h-dvh section-padding bg-flavor-gradient text-white overflow-x-safe">
+      <div className="section-container">
         <div className="text-center mb-16">
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
             Rengarenk Tatların Dünyası
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-white/90 max-w-2xl mx-auto">
             On bir farklı tat, on bir farklı mutluluk. Her boncukta yeni bir
             deneyim sizi bekliyor.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
           {FLAVORS.map((flavor) => (
-            <motion.div
+            <article
               key={flavor.id}
-              whileHover={{ y: -8 }}
-              className="group relative rounded-3xl overflow-hidden border border-border/50 bg-white shadow-sm transition-all hover:shadow-xl"
+              className="group relative overflow-hidden rounded-xl bg-white/10 shadow-xs ring-1 ring-white/20 transition-shadow hover:shadow-lg"
             >
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative bg-white/5 aspect-square">
                 <Image
                   src={flavor.image}
                   alt={flavor.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 25vw"
-                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="object-cover"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <div className={`absolute top-3 left-3 w-10 h-10 rounded-full flex items-center justify-center ${flavor.color} shadow-lg`}>
                   <span className="text-[10px] font-bold text-white">{flavor.name.charAt(0)}</span>
                 </div>
               </div>
-              <div className="p-5">
-                <h3 className="font-display font-bold text-lg text-foreground mb-1">
-                  {flavor.name}
-                </h3>
-                <p className="text-sm text-muted-foreground">{flavor.description}</p>
+              <div className="p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-sm font-medium text-white">{flavor.name}</h3>
+                </div>
+                <p className="mt-1 text-sm text-white/80">{flavor.description}</p>
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>
