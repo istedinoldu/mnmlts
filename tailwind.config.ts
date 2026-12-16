@@ -131,6 +131,7 @@ const config: Config = {
         "gradient-primary": "linear-gradient(135deg, #f472b6 0%, #fb923c 50%, #f59e0b 100%)",
         "gradient-secondary": "linear-gradient(135deg, #34d399 0%, #06b6d4 50%, #0891b2 100%)",
         "gradient-tertiary": "linear-gradient(135deg, #ec4899 0%, #14b8a6 50%, #fb923c 100%)",
+        "radial": "radial-gradient(circle at center, var(--tw-gradient-stops))",
       },
     },
   },
