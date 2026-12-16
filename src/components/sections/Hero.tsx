@@ -106,14 +106,14 @@ export function Hero() {
             </span>
             <h1 ref={headlineRef} className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-8 tracking-tight">
               Mutluluk <br />
-              <span className="text-brand-mini-300">Avucunun çinde</span>
+              <span className="text-brand-mini-300">Avucunun İçinde</span>
             </h1>
             <p ref={descriptionRef} className="text-lg md:text-xl text-brand-mini-100 mb-10 max-w-xl leading-relaxed font-light">
               Yeni nesil ferahlık anlayışıyla hazırlanan minimelts, rengarenk tatlarıyla her tanesinde bir mutluluk sunuyor.
             </p>
             <div ref={ctasRef} className="flex flex-col sm:flex-row gap-4">
               <a href="/urunler" className="inline-flex items-center justify-center px-10 py-4 rounded-full bg-gradient-primary text-white font-black text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(236,72,153,0.6)] hover:shadow-[0_0_30px_rgba(219,39,119,0.8)] hover:scale-105 transition-all duration-300">
-                rünleri Keşfet <ArrowRight size={22} className="ml-2" />
+                Ürünleri Keşfet <ArrowRight size={22} className="ml-2" />
               </a>
               <a href="/bayilik" className="inline-flex items-center justify-center px-10 py-4 rounded-full border-2 border-brand-mini-200 bg-transparent text-white font-black text-lg uppercase tracking-wider hover:bg-brand-mini-200 hover:text-brand-mini-900 hover:scale-105 transition-all duration-300">
                 Bayilik Başvuru
@@ -126,7 +126,7 @@ export function Hero() {
               <video src="./videos/hero-bg.webm" poster={imagePath("/images/hero-poster.jpg")} className="w-full h-full object-cover block" autoPlay muted loop playsInline aria-label="minimelts dondurma tanıtım videosu" />
               <div className="absolute inset-x-1/2 bottom-6 -translate-x-1/2 flex flex-col items-center gap-1 px-5 py-3 max-w-2xl w-full rounded-full bg-white shadow-[0_4px_20px_rgba(0,0,0,0.15)] border border-white/80 z-20">
                 <div className="flex items-center gap-1 text-[11px] font-black text-brand-mini-600 uppercase tracking-wider whitespace-nowrap leading-none">
-                  <span>-197 C Sıvı Nitrojen</span>
+                  <span>-197 °C Sıvı Nitrojen</span>
                   <span className="text-brand-melts-500 font-medium">|</span>
                   <span>Doğal çerik</span>
                   <span className="text-brand-melts-500 font-medium">|</span>
