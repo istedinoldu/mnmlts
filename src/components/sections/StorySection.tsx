@@ -17,7 +17,7 @@ export function StorySection() {
       if (!sectionRef.current) return;
 
       gsap.fromTo(
-        sectionRef.current.querySelectorAll("> div"),
+        sectionRef.current.querySelectorAll(":scope > div"),
         {
           y: 30,
           opacity: 0,
