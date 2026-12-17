@@ -1,7 +1,11 @@
-"use client";
+﻿"use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Snowflake, Zap, Leaf, Droplets } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const techFeatures = [
   {
@@ -31,11 +35,40 @@ const techFeatures = [
 ];
 
 export function TechSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (!sectionRef.current) return;
+
+      gsap.fromTo(
+        sectionRef.current.querySelectorAll(".tech-card"),
+        {
+          y: 30,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
+    <section
+      ref={sectionRef}
       className="min-h-dvh section-padding relative overflow-hidden overflow-x-safe bg-gradient-to-b from-white via-brand-melts-50 to-brand-melts-100"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -44,12 +77,7 @@ export function TechSection() {
       </div>
 
       <div className="section-container">
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
             Bilimle Buluşan Lezzet
           </h2>
@@ -57,22 +85,13 @@ export function TechSection() {
             Kriyojenik dokunuş sayesinde her boncukta yoğun aroma ve ferahlatıcı
             doku.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
-        >
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {techFeatures.map((feature, idx) => (
-            <motion.div
+            <div
               key={feature.title}
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 + idx * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="rounded-3xl p-8 bg-white/80 backdrop-blur-sm border border-white/50 shadow-sm text-center transition-all hover:shadow-lg"
+              className="tech-card rounded-3xl p-8 bg-white/80 backdrop-blur-sm border border-white/50 shadow-sm text-center transition-all hover:shadow-lg"
             >
               <div className="w-14 h-14 rounded-2xl bg-gradient-primary flex items-center justify-center mx-auto mb-6 shadow-lg shadow-brand-mini-600/30">
                 <feature.icon size={32} className="text-white" />
@@ -83,10 +102,10 @@ export function TechSection() {
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {feature.description}
               </p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SERVINGS } from "@/lib/constants";
 
 export function ServisGrid() {
   const [wishlistedIds, setWishlistedIds] = useState<Set<string>>(new Set());
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const isWishlisted = (id: string) => wishlistedIds.has(id);
 
@@ -17,6 +20,35 @@ export function ServisGrid() {
       return next;
     });
   };
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (!gridRef.current) return;
+
+      gsap.fromTo(
+        gridRef.current.querySelectorAll("article"),
+        {
+          y: 30,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 80%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section className="min-h-dvh section-padding bg-gradient-primary overflow-x-safe">
@@ -30,7 +62,7 @@ export function ServisGrid() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {SERVINGS.map((serving) => {
             const wishlisted = isWishlisted(serving.id);
 

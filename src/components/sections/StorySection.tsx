@@ -1,13 +1,49 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { STORY_SECTIONS } from "@/lib/constants";
 import { imagePath } from "@/lib/basePath";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function StorySection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      if (!sectionRef.current) return;
+
+      gsap.fromTo(
+        sectionRef.current.querySelectorAll("> div"),
+        {
+          y: 30,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            toggleActions: "play none none none",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="min-h-dvh section-padding overflow-x-safe">
-      <div className="section-container" style={{ maxWidth: "56rem" }}>
+      <div ref={sectionRef} className="section-container" style={{ maxWidth: "56rem" }}>
         {STORY_SECTIONS.map((section, idx) => (
           <div key={section.title} className="mb-16 last:mb-0">
             <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6 border-l-4 border-gradient-primary pl-4">
