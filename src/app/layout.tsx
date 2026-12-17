@@ -50,6 +50,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [
+      { url: "/favicon-150x150.png", sizes: "150x150", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "300x300", type: "image/png" },
+    ],
+  },
   alternates: {
     canonical: "/",
   },
